@@ -24,7 +24,7 @@ export default function ProductPage() {
   if (!p) return <NotFound />
   const included = pick(p.includes ?? [])
   return (
-    <div className="pb-20 lg:pb-0">
+    <div>
       <div className="wrap pt-6 md:pt-10">
         <nav aria-label="Lokasi halaman" className="text-[0.95rem] text-muted"><Link to="/katalog" className="inline-block py-2 font-semibold text-blue hover:underline">Katalog</Link><span className="mx-2" aria-hidden="true">/</span><Link to={`/katalog?kategori=${p.categories[0]}`} className="inline-block py-2 font-semibold text-blue hover:underline">{categoryName(p.categories[0])}</Link></nav>
         <div className="mt-4 grid gap-8 lg:grid-cols-[1fr_1fr] lg:gap-14">
@@ -62,12 +62,10 @@ export default function ProductPage() {
             </div>
           </section>
         )}
-        <p className="border-t border-line py-8 text-muted">Ada pertanyaan soal produk ini? <a className="font-bold text-blue underline" href={site.whatsapp} target="_blank" rel="noopener">Tanya lewat WhatsApp</a>. Lisensi untuk penggunaan pribadi satu pembeli.</p>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-8"><span className="text-2xl font-extrabold text-navy">{formatPrice(p.price)}</span><BuyButton product={p} className="w-full sm:w-auto" /></div>
+        <p className="py-8 text-muted">Ada pertanyaan soal produk ini? <a className="font-bold text-blue underline" href={site.whatsapp} target="_blank" rel="noopener">Tanya lewat WhatsApp</a>. Lisensi untuk penggunaan pribadi satu pembeli.</p>
       </div>
       <section className="bg-mist"><div className="wrap band"><Heading title="Produk lainnya" /><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{related(p).map((x) => <ProductCard key={x.slug} product={x} />)}</div></div></section>
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white px-5 py-3 lg:hidden">
-        <div className="flex items-center justify-between gap-4"><span className="text-xl font-extrabold text-navy">{formatPrice(p.price)}</span><BuyButton product={p} /></div>
-      </div>
     </div>
   )
 }
