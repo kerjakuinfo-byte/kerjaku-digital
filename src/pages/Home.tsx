@@ -31,6 +31,25 @@ function Hero() {
   )
 }
 
+function SkbBand() {
+  const items = products.filter((p) => p.skb)
+  return (
+    <section className="on-navy border-t border-white/12 bg-navy text-white">
+      <div className="wrap grid items-center gap-8 py-14 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
+        <div>
+          <h2 className="text-3xl font-extrabold leading-tight text-white md:text-[2.6rem]">Baru: persiapan SKB CPNS 2026 per formasi</h2>
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-white/85">Ebook materi, bank soal, tryout CAT, dan pembahasan. Mulai {formatPrice(Math.min(...items.map((p) => p.price)))} untuk satu formasi.</p>
+          <ul className="mt-6 grid border-t border-white/20 sm:grid-cols-2 sm:gap-x-8">
+            {items.map((p) => <li key={p.slug} className="border-b border-white/20"><Link to={`/produk/${p.slug}`} className="flex min-h-12 items-center font-semibold hover:underline">{p.skb!.formation}</Link></li>)}
+          </ul>
+          <ButtonLink to="/skb-cpns-2026" className="mt-7 bg-gold! text-navy! hover:bg-white!">Lihat Produk SKB</ButtonLink>
+        </div>
+        <img src="/skb/hero.webp" srcSet="/skb/hero-700.webp 700w, /skb/hero.webp 1200w" sizes="(min-width: 1024px) 560px, 92vw" width={1200} height={960} loading="lazy" decoding="async" alt="Sampul ebook SKB CPNS 2026 Kerjaku" className="w-full" />
+      </div>
+    </section>
+  )
+}
+
 function Bundle() {
   if (!bundle) return null
   const items = pick(bundle.includes ?? [])
@@ -65,6 +84,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <SkbBand />
       {best.length > 0 && <section className="wrap band pb-0!"><Heading title="Produk terlaris" /><Grid items={best} /></section>}
       <section className="wrap band">
         <Heading title="Produk unggulan" text="Empat toolkit yang menemani proses melamar kerja, dari CV sampai interview."><ButtonLink to="/katalog" variant="outline">Lihat semua produk</ButtonLink></Heading>

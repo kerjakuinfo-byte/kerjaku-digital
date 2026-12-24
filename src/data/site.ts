@@ -19,8 +19,15 @@ export const site = {
 
 export const nav = [
   { to: '/', label: 'Beranda' },
-  { to: '/katalog', label: 'Katalog Produk' },
-  { to: '/tentang', label: 'Tentang Kami' },
+  { to: '/skd-cpns', label: 'SKD CPNS' },
+  { to: '/skb-cpns-2026', label: 'SKB CPNS 2026' },
+  { to: '/katalog', label: 'Ebook & Toolkit' },
+  { to: '/tryout-cat', label: 'Tryout CAT' },
+  { to: '/tentang', label: 'Tentang Kerjaku' },
+]
+
+/** Halaman bantuan, tampil di footer dan menu HP. */
+export const helpNav = [
   { to: '/faq', label: 'FAQ' },
   { to: '/kontak', label: 'Kontak' },
 ]
@@ -56,6 +63,10 @@ export const faqs = [
   {
     q: 'Apakah file bisa diedit?',
     a: 'File DOCX, PPTX, dan XLSX bisa diedit di Microsoft Office, Google Workspace, atau WPS Office, termasuk dari HP. File PDF untuk dibaca dan dicetak.',
+  },
+  {
+    q: 'Kenapa file SKB CPNS meminta password?',
+    a: 'Paket SKB CPNS 2026 dikunci untuk melindungi hak cipta. Password dikirim bersama email pembelian dari Lynk.id. PDF di paket ini bisa dibaca dan dicetak, tetapi tidak bisa disalin atau diedit.',
   },
   {
     q: 'Apakah file boleh dibagikan ke orang lain?',

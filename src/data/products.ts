@@ -6,15 +6,19 @@
  *
  * - Tambah produk : salin satu blok { ... }, ganti isinya, simpan gambar di
  *                   public/produk/<slug>.webp dan public/produk/<slug>-400.webp
+ * - Produk SKB    : ada di src/data/skb.ts
  * - Ubah harga    : ganti `price` (angka rupiah tanpa titik, 0 = gratis)
  * - Sembunyikan   : hapus bloknya
  * - Terlaris      : isi `bestSellerSlugs` di bawah dengan data penjualan asli
  */
 
+import { skbProducts, type SkbInfo } from './skb'
+
 export const STORE_URL = 'https://lynk.id/kerjaku_info'
 
 export const categories = [
   { id: 'cpns', name: 'CPNS & ASN' },
+  { id: 'skb', name: 'SKB CPNS 2026' },
   { id: 'career', name: 'Career Development' },
   { id: 'productivity', name: 'Productivity Toolkit' },
   { id: 'education', name: 'Education & Learning' },
@@ -49,10 +53,14 @@ export interface Product {
   /** Jumlah gambar preview tambahan: <slug>-2.webp, <slug>-3.webp, dst. */
   previews: number
   featured?: boolean
+  /** Menampilkan label "Baru" di kartu. */
+  isNew?: boolean
   /** Tanggal tampil/diperbarui di toko, YYYY-MM-DD. */
   updatedAt: string
   /** Khusus paket: slug produk yang termasuk di dalamnya. */
   includes?: string[]
+  /** Khusus produk SKB: formasi, jumlah soal, dan daftar isi. */
+  skb?: SkbInfo
 }
 
 /** Kosong = section "Produk terlaris" tidak ditampilkan. Isi hanya dengan data penjualan asli. */
@@ -453,6 +461,7 @@ export const products: Product[] = [
     previews: 1,
     updatedAt: '2026-11-13',
   },
+  ...skbProducts,
 ]
 
 /** Checklist di hero: tahap pencarian kerja dan produk yang cocok. */

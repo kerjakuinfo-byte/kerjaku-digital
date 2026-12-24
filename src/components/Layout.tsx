@@ -1,7 +1,7 @@
 import { Menu, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
-import { nav, site } from '@/data/site'
+import { helpNav, nav, site } from '@/data/site'
 import { trackPage } from '@/lib/analytics'
 import { useSeo } from '@/lib/seo'
 import Social from './Social'
@@ -35,20 +35,20 @@ function Header() {
     <header className="on-navy sticky top-0 z-40 bg-navy">
       <div className="wrap flex h-18 items-center justify-between gap-6">
         <Brand />
-        <nav aria-label="Navigasi utama" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Navigasi utama" className="hidden items-center gap-0.5 xl:flex">
           {nav.map((n) => (
             <NavLink key={n.to} to={n.to} end className={({ isActive }) => `rounded-lg px-3 py-2.5 text-[0.95rem] font-semibold transition-colors ${isActive ? 'bg-white/12 text-white' : 'text-white/80 hover:text-white'}`}>{n.label}</NavLink>
           ))}
           <ButtonLink to="/katalog" variant="light" className="ml-3 min-h-11!">Jelajahi Produk</ButtonLink>
         </nav>
-        <button ref={toggle} type="button" className="grid size-12 place-items-center rounded-xl text-white lg:hidden" aria-expanded={open} aria-controls="menu" aria-label={open ? 'Tutup menu' : 'Buka menu'} onClick={() => setOpen(!open)}>
+        <button ref={toggle} type="button" className="grid size-12 place-items-center rounded-xl text-white xl:hidden" aria-expanded={open} aria-controls="menu" aria-label={open ? 'Tutup menu' : 'Buka menu'} onClick={() => setOpen(!open)}>
           {open ? <X /> : <Menu />}
         </button>
       </div>
       {open && (
-        <nav id="menu" aria-label="Navigasi utama" className="absolute inset-x-0 border-t border-white/15 bg-navy pb-6 shadow-sheet lg:hidden">
+        <nav id="menu" aria-label="Navigasi utama" className="absolute inset-x-0 border-t border-white/15 bg-navy pb-6 shadow-sheet xl:hidden">
           <div className="wrap grid pt-2">
-            {nav.map((n) => <NavLink key={n.to} to={n.to} end className={({ isActive }) => `border-b border-white/12 py-4 text-lg font-semibold ${isActive ? 'text-white' : 'text-white/80'}`}>{n.label}</NavLink>)}
+            {[...nav, ...helpNav].map((n) => <NavLink key={n.to} to={n.to} end className={({ isActive }) => `border-b border-white/12 py-3.5 text-lg font-semibold ${isActive ? 'text-white' : 'text-white/80'}`}>{n.label}</NavLink>)}
             <ButtonLink to="/katalog" variant="light" className="mt-5">Jelajahi Produk</ButtonLink>
           </div>
         </nav>
@@ -68,7 +68,7 @@ function Footer() {
         </div>
         <nav aria-label="Navigasi footer">
           <h2 className="mb-3 text-base font-bold tracking-normal text-white">Halaman</h2>
-          <ul>{nav.map((n) => <li key={n.to}><Link to={n.to} className="inline-block py-1.5 hover:text-white hover:underline">{n.label}</Link></li>)}</ul>
+          <ul>{[...nav, ...helpNav].map((n) => <li key={n.to}><Link to={n.to} className="inline-block py-1.5 hover:text-white hover:underline">{n.label}</Link></li>)}</ul>
         </nav>
         <div>
           <h2 className="mb-3 text-base font-bold tracking-normal text-white">Toko dan media sosial</h2>

@@ -1,10 +1,11 @@
 import { useEffect } from 'react'
 import { buyUrl, getProduct, products, type Product } from '@/data/products'
 import { faqs, site } from '@/data/site'
+import { skbFaqs } from '@/data/skb'
 
 export interface Seo { title: string; description: string; image: string; jsonLd: object[]; noindex?: boolean }
 
-export const routes = ['/', '/katalog', '/tentang', '/faq', '/kontak', ...products.map((p) => `/produk/${p.slug}`)]
+export const routes = ['/', '/skb-cpns-2026', '/skd-cpns', '/tryout-cat', '/katalog', '/tentang', '/faq', '/kontak', ...products.map((p) => `/produk/${p.slug}`)]
 
 const org = (o: string) => ({
   '@context': 'https://schema.org', '@type': 'Organization', name: 'Kerjaku', slogan: site.tagline, url: `${o}/`,
@@ -15,6 +16,16 @@ const org = (o: string) => ({
 const crumbs = (o: string, items: [string, string][]) => ({
   '@context': 'https://schema.org', '@type': 'BreadcrumbList',
   itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${o}${path}` })),
+})
+
+const list = (o: string, items: Product[]) => ({
+  '@context': 'https://schema.org', '@type': 'ItemList',
+  itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: `${o}/produk/${p.slug}` })),
+})
+
+const faqLd = (items: typeof faqs) => ({
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 })
 
 const productLd = (o: string, p: Product) => ({
@@ -29,6 +40,18 @@ export function seoFor(path: string, origin: string): Seo {
     return { title: 'KERJAKU | Toolkit Karier, Template Kerja & Persiapan CPNS',
       description: 'Produk digital untuk karier dan produktivitas: template CV ATS, portofolio, workbook interview, tracker lamaran, dan ebook persiapan CPNS.',
       image, jsonLd: [org(origin), { '@context': 'https://schema.org', '@type': 'WebSite', name: 'KERJAKU', url: `${origin}/`, inLanguage: 'id' }] }
+  if (path === '/skb-cpns-2026')
+    return { title: 'Ebook & Tryout SKB CPNS 2026 per Formasi | KERJAKU',
+      description: 'Persiapan SKB CPNS berdasarkan formasi: ebook, soal SKB CPNS dan pembahasan, serta tryout CAT untuk Statistisi BPS, Auditor, Polhut, dan lainnya.',
+      image: `${origin}/skb/og.png`, jsonLd: [crumbs(origin, [['Beranda', '/'], ['SKB CPNS 2026', path]]), list(origin, products.filter((p) => p.skb)), faqLd(skbFaqs)] }
+  if (path === '/skd-cpns')
+    return { title: 'Ebook SKD CPNS 2026 & Sampel Gratis | KERJAKU',
+      description: 'Belajar TWK, TIU, dan TKP dengan ebook SKD CPNS 237 halaman, 110 soal berpembahasan, dan sampel gratis 30 halaman.',
+      image: `${origin}/produk/ebook-skd-cpns.webp`, jsonLd: [crumbs(origin, [['Beranda', '/'], ['SKD CPNS', path]]), list(origin, products.filter((p) => p.categories[0] === 'cpns'))] }
+  if (path === '/tryout-cat')
+    return { title: 'Tryout SKB CPNS CAT & Tryout SKD | KERJAKU',
+      description: 'Tryout SKB CPNS dengan simulator CAT 5 paket × 100 soal, nilai per materi, dan pembahasan. Tersedia untuk enam formasi.',
+      image: `${origin}/skb/og.png`, jsonLd: [crumbs(origin, [['Beranda', '/'], ['Tryout CAT', path]]), list(origin, products.filter((p) => p.skb))] }
   if (path === '/katalog')
     return { title: 'Katalog Produk Digital: Ebook, Template & Toolkit Karier | KERJAKU',
       description: 'Cari ebook pengembangan karier, template kerja, dan materi persiapan CPNS. Lengkap dengan isi, format, dan harga setiap produk.',
@@ -44,8 +67,8 @@ export function seoFor(path: string, origin: string): Seo {
     return { title: 'Kontak Kerjaku | WhatsApp, Email & Media Sosial', description: 'Hubungi Kerjaku lewat WhatsApp, email, Instagram, atau TikTok untuk pertanyaan produk dan kendala unduhan.', image, jsonLd: [org(origin)] }
   const p = getProduct(path.match(/^\/produk\/([^/]+)$/)?.[1])
   if (p)
-    return { title: `${p.name} | KERJAKU`, description: `${p.summary} ${p.price ? '' : 'Gratis. '}Format ${p.format}. Beli dan unduh lewat toko resmi Kerjaku di Lynk.id.`,
-      image: `${origin}/produk/${p.slug}.webp`, jsonLd: [productLd(origin, p), crumbs(origin, [['Beranda', '/'], ['Katalog', '/katalog'], [p.name, path]])] }
+    return { title: p.skb?.seoTitle ?? `${p.name} | KERJAKU`, description: p.skb?.seoDescription ?? `${p.summary} ${p.price ? '' : 'Gratis. '}Format ${p.format}. Beli dan unduh lewat toko resmi Kerjaku di Lynk.id.`,
+      image: `${origin}/produk/${p.slug}.webp`, jsonLd: [productLd(origin, p), crumbs(origin, [['Beranda', '/'], p.skb ? ['SKB CPNS 2026', '/skb-cpns-2026'] : ['Katalog', '/katalog'], [p.name, path]]), ...(p.skb ? [faqLd(skbFaqs)] : [])] }
   return { title: 'Halaman tidak ditemukan | KERJAKU', description: 'Halaman yang kamu cari tidak tersedia.', image, jsonLd: [], noindex: true }
 }
 
