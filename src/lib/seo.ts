@@ -45,13 +45,13 @@ export function seoFor(path: string, origin: string): Seo {
       description: 'Persiapan SKB CPNS berdasarkan formasi: ebook, soal SKB CPNS dan pembahasan, serta tryout CAT untuk Statistisi BPS, Auditor, Polhut, dan lainnya.',
       image: `${origin}/skb/og.png`, jsonLd: [crumbs(origin, [['Beranda', '/'], ['SKB CPNS 2026', path]]), list(origin, products.filter((p) => p.skb)), faqLd(skbFaqs)] }
   if (path === '/skd-cpns')
-    return { title: 'Ebook SKD CPNS 2026 & Sampel Gratis | KERJAKU',
-      description: 'Belajar TWK, TIU, dan TKP dengan ebook SKD CPNS 237 halaman, 110 soal berpembahasan, dan sampel gratis 30 halaman.',
+    return { title: 'Ebook & Tryout SKD CPNS 2026 | KERJAKU',
+      description: 'Belajar TWK, TIU, dan TKP dengan ebook SKD CPNS 237 halaman, tryout SKD 10 paket berisi 1.100 soal, dan sampel gratis.',
       image: `${origin}/produk/ebook-skd-cpns.webp`, jsonLd: [crumbs(origin, [['Beranda', '/'], ['SKD CPNS', path]]), list(origin, products.filter((p) => p.categories[0] === 'cpns'))] }
   if (path === '/tryout-cat')
-    return { title: 'Tryout SKB CPNS CAT & Tryout SKD | KERJAKU',
-      description: 'Tryout SKB CPNS dengan simulator CAT 5 paket × 100 soal, nilai per materi, dan pembahasan. Tersedia untuk enam formasi.',
-      image: `${origin}/skb/og.png`, jsonLd: [crumbs(origin, [['Beranda', '/'], ['Tryout CAT', path]]), list(origin, products.filter((p) => p.skb))] }
+    return { title: 'Tryout CAT CPNS 2026: SKD & SKB | KERJAKU',
+      description: 'Simulator CAT SKD 10 paket × 110 soal dan tryout SKB 5 paket × 100 soal untuk enam formasi, lengkap dengan nilai dan pembahasan.',
+      image: `${origin}/skb/og.png`, jsonLd: [crumbs(origin, [['Beranda', '/'], ['Tryout CAT', path]]), list(origin, products.filter((p) => p.skb || p.slug === 'tryout-skd-cpns-10-paket'))] }
   if (path === '/katalog')
     return { title: 'Katalog Produk Digital: Ebook, Template & Toolkit Karier | KERJAKU',
       description: 'Cari ebook pengembangan karier, template kerja, dan materi persiapan CPNS. Lengkap dengan isi, format, dan harga setiap produk.',

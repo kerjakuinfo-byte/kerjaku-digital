@@ -9,13 +9,13 @@ export const collections = {
   skd: {
     title: 'Persiapan SKD CPNS 2026',
     text: 'Materi TWK, TIU, dan TKP dengan tryout berpembahasan. Mulai dari sampel gratis kalau ingin melihat isinya dulu.',
-    items: pick(['ebook-skd-cpns', 'sampel-gratis-skd-cpns']),
+    items: pick(['ebook-skd-cpns', 'tryout-skd-cpns-10-paket', 'sampel-gratis-skd-cpns']),
     next: { title: 'Sudah lolos SKD?', text: 'Lanjutkan ke materi jabatan sesuai formasi yang kamu pilih.', to: '/skb-cpns-2026', label: 'Lihat paket SKB CPNS 2026' },
   },
   tryout: {
     title: 'Tryout CAT CPNS',
-    text: 'Paket SKB berisi simulator CAT dengan 5 paket × 100 soal, penghitung waktu, dan nilai per materi. Simulator dibuka di browser setelah file diunduh. Untuk SKD, tryout tersedia dalam PDF.',
-    items: [...skb, ...pick(['ebook-skd-cpns', 'sampel-gratis-skd-cpns'])],
+    text: 'Untuk SKD tersedia 10 paket × 110 soal, dan tiap paket SKB berisi 5 paket × 100 soal. Simulatornya punya penghitung waktu dan nilai per materi, lalu dibuka di browser setelah file diunduh.',
+    items: [...pick(['tryout-skd-cpns-10-paket']), ...skb, ...pick(['ebook-skd-cpns', 'sampel-gratis-skd-cpns'])],
     next: { title: 'Belum yakin formasinya cocok?', text: 'Bandingkan jumlah halaman, bab, dan soal di semua paket SKB.', to: '/skb-cpns-2026', label: 'Bandingkan paket SKB' },
   },
 }
